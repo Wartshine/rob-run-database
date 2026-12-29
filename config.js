@@ -2,5 +2,5 @@
 // Ne jamais mettre la clé service_role dans ce fichier.
 window.ROB_RUN_CONFIG = {
   SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: ""
+  SUPABASE_ANON_KEY: "sb_publishable_2RRF_TcDkEbIA_8IJ5oeMg_v0o79Eci"
 };
