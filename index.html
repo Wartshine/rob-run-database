@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#172b30"><meta name="description" content="Base de données communautaire ROB RUN : objets, loot, spawns et patchs.">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css"><title>ROB RUN DATABASE</title>
+</head>
+<body>
+<header class="hero"><div class="eyebrow">COMMUNITY DATABASE</div><h1>ROB RUN <span>DATABASE</span></h1><p>Objets · Loot · Spawns · Patchs</p><div id="connection" class="status">Mode local — configure Supabase pour synchroniser les données.</div></header>
+<nav class="tabs" aria-label="Navigation">
+  <button class="tab active" data-tab="dashboard">Accueil</button><button class="tab" data-tab="items">Objets</button><button class="tab" data-tab="locations">Lieux & spawns</button><button class="tab" data-tab="rates">Probabilités</button><button class="tab" data-tab="patches">Patchs</button>
+</nav>
+<main>
+<section id="dashboard" class="view active">
+  <div class="stats"><article><b id="itemCount">0</b><small>objets enregistrés</small></article><article><b id="locationCount">0</b><small>lieux enregistrés</small></article><article><b id="patchCount">0</b><small>patchs suivis</small></article></div>
+  <article class="card"><h2>Dernières mises à jour</h2><div id="latestPatches" class="muted">Aucun patch importé.</div></article>
+  <article class="card"><h2>Sources officielles</h2><p><a target="_blank" rel="noopener" href="https://store.steampowered.com/app/4262460/ROB_RUN/">Page Steam ROB RUN</a></p><p><a target="_blank" rel="noopener" href="https://steamcommunity.com/app/4262460/announcements/">Annonces officielles Steam</a></p></article>
+  <article class="card note"><h2>À propos des données</h2><p>Les taux de loot restent « inconnus » tant qu'une source fiable ne les publie pas. Les observations communautaires doivent être identifiées comme estimations, avec leur méthode et leur échantillon.</p></article>
+</section>
+<section id="items" class="view">
+  <div class="section-head"><h2>Catalogue des objets</h2><span id="itemTotal" class="pill">0</span></div>
+  <input id="itemSearch" type="search" placeholder="Rechercher un objet, une rareté, une catégorie…">
+  <div class="filters"><select id="rarityFilter"><option value="">Toutes les raretés</option></select><select id="categoryFilter"><option value="">Toutes les catégories</option></select></div>
+  <div id="itemsList" class="list empty">Aucun objet dans la base. Importe un catalogue CSV/JSON ou connecte Supabase.</div>
+</section>
+<section id="locations" class="view">
+  <h2>Lieux & points de spawn</h2><input id="locationSearch" type="search" placeholder="Rechercher un bâtiment, une zone, un conteneur…">
+  <div id="locationsList" class="list empty">Aucun lieu enregistré.</div>
+  <article class="card"><h3>Carte communautaire</h3><p><a target="_blank" rel="noopener" href="https://robrunwiki.com/en/map/">Ouvrir la carte interactive ROB RUN Wiki ↗</a></p><p><a target="_blank" rel="noopener" href="https://robrun.fun/en/">Ouvrir Looty Bay ↗</a></p></article>
+</section>
+<section id="rates" class="view">
+  <h2>Probabilités de loot</h2><p class="muted">Aucun pourcentage n'est extrapolé automatiquement. Chaque taux doit avoir une source et un niveau de confiance.</p>
+  <div id="ratesList" class="list empty">Aucune probabilité vérifiée enregistrée.</div>
+</section>
+<section id="patches" class="view">
+  <h2>Historique des patchs Steam</h2><p class="muted">Les annonces officielles sont récupérées par le workflow GitHub Actions (après configuration).</p>
+  <div id="patchesList" class="list empty">Aucun patch importé.</div>
+</section>
+</main>
+<footer>ROB RUN DATABASE · Projet communautaire non affilié à Kefir.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script>
+</body></html>
