@@ -24,7 +24,7 @@ on conflict (code) do update set
 insert into public.features (code, name, description)
 values
   ('map_basic', 'Carte interactive', 'Consulter la carte et les lieux documentés.'),
-  ('item_catalog', 'Catalogue des objets', 'Consulter les objets, leurs catégories et leurs informations disponibles.'),
+  ('item_catalog', 'Catalogue des objets et lieux', 'Consulter les objets et les lieux documentés, leurs catégories et leurs informations disponibles.'),
   ('loot_transparency', 'Transparence des données de loot', 'Consulter les observations, leurs sources, leurs échantillons et leurs niveaux de confiance.'),
   ('patch_history', 'Historique des mises à jour', 'Consulter les annonces et changements documentés.'),
   ('basic_search', 'Recherche de base', 'Rechercher des objets et des lieux.'),
