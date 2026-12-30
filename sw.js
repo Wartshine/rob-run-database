@@ -1,9 +1,9 @@
-const CACHE = "rob-run-db-v2";
+const CACHE = "rob-run-db-v3";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
-  "./app.js",
+  "./app.js",\n  "./i18n.js",
   "./config.js",
   "./manifest.webmanifest",
   "./icon.svg"
