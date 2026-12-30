@@ -8,37 +8,37 @@
   <link rel="stylesheet" href="styles.css"><title>ROB RUN DATABASE</title>
 </head>
 <body>
-<header class="hero"><div class="eyebrow">COMMUNITY DATABASE</div><h1>ROB RUN <span>DATABASE</span></h1><p>Objets · Loot · Spawns · Patchs</p><div id="connection" class="status">Mode local — configure Supabase pour synchroniser les données.</div></header>
+<header class="hero"><div class="eyebrow">COMMUNITY DATABASE</div><div class="language-control"><label for="languageSelect" data-i18n="language">Langue</label><select id="languageSelect"><option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option></select></div><h1>ROB RUN <span>DATABASE</span></h1><p data-i18n="tagline">Objets · Loot · Spawns · Patchs</p><div id="connection" class="status"><span data-i18n="connected">Mode local — configure Supabase pour synchroniser les données.</span></div></header>
 <nav class="tabs" aria-label="Navigation">
-  <button class="tab active" data-tab="dashboard">Accueil</button><button class="tab" data-tab="items">Objets</button><button class="tab" data-tab="locations">Lieux & spawns</button><button class="tab" data-tab="rates">Probabilités</button><button class="tab" data-tab="patches">Patchs</button>
+  <button class="tab active" data-tab="dashboard" data-i18n="navDashboard">Accueil</button><button class="tab" data-tab="items" data-i18n="navItems">Objets</button><button class="tab" data-tab="locations" data-i18n="navLocations">Lieux & spawns</button><button class="tab" data-tab="rates" data-i18n="navRates">Probabilités</button><button class="tab" data-tab="patches" data-i18n="navPatches">Patchs</button>
 </nav>
 <main>
 <section id="dashboard" class="view active">
-  <div class="stats"><article><b id="itemCount">0</b><small>objets enregistrés</small></article><article><b id="locationCount">0</b><small>lieux enregistrés</small></article><article><b id="patchCount">0</b><small>patchs suivis</small></article></div>
-  <article class="card"><h2>Dernières mises à jour</h2><div id="latestPatches" class="muted">Aucun patch importé.</div></article>
-  <article class="card"><h2>Sources officielles</h2><p><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/4262460/ROB_RUN/">Page Steam ROB RUN</a></p><p><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/4262460/announcements/">Annonces officielles Steam</a></p></article>
-  <article class="card note"><h2>À propos des données</h2><p>Les taux de loot restent « inconnus » tant qu'une source fiable ne les publie pas. Les observations communautaires doivent être identifiées comme estimations, avec leur méthode et leur échantillon.</p></article>
+  <div class="stats"><article><b id="itemCount">0</b><small data-i18n="itemsSaved">objets enregistrés</small></article><article><b id="locationCount">0</b><small data-i18n="locationsSaved">lieux enregistrés</small></article><article><b id="patchCount">0</b><small data-i18n="patchesTracked">patchs suivis</small></article></div>
+  <article class="card"><h2 data-i18n="latestUpdates">Dernières mises à jour</h2><div id="latestPatches" class="muted">Aucun patch importé.</div></article>
+  <article class="card"><h2 data-i18n="officialSources">Sources officielles</h2><p><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/4262460/ROB_RUN/">Page Steam ROB RUN</a></p><p><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/4262460/announcements/">Annonces officielles Steam</a></p></article>
+  <article class="card note"><h2 data-i18n="aboutData">À propos des données</h2><p>Les taux de loot restent « inconnus » tant qu'une source fiable ne les publie pas. Les observations communautaires doivent être identifiées comme estimations, avec leur méthode et leur échantillon.</p></article>
 </section>
 <section id="items" class="view">
-  <div class="section-head"><h2>Catalogue des objets</h2><span id="itemTotal" class="pill">0</span></div>
-  <input id="itemSearch" type="search" placeholder="Rechercher un objet, une rareté, une catégorie…">
-  <div class="filters"><select id="rarityFilter"><option value="">Toutes les raretés</option></select><select id="categoryFilter"><option value="">Toutes les catégories</option></select></div>
+  <div class="section-head"><h2 data-i18n="catalogue">Catalogue des objets</h2><span id="itemTotal" class="pill">0</span></div>
+  <input id="itemSearch" type="search" placeholder="Rechercher un objet, une rareté, une catégorie…" data-i18n-placeholder="searchItem">
+  <div class="filters"><select id="rarityFilter"><option value="" data-i18n="allRarities">Toutes les raretés</option></select><select id="categoryFilter"><option value="" data-i18n="allCategories">Toutes les catégories</option></select></div>
   <div id="itemsList" class="list empty">Aucun objet dans la base. Importe un catalogue CSV/JSON ou connecte Supabase.</div>
 </section>
 <section id="locations" class="view">
-  <h2>Lieux & points de spawn</h2><input id="locationSearch" type="search" placeholder="Rechercher un bâtiment, une zone, un conteneur…">
+  <h2 data-i18n="locationsTitle">Lieux & points de spawn</h2><input id="locationSearch" type="search" placeholder="Rechercher un bâtiment, une zone, un conteneur…" data-i18n-placeholder="searchLocation">
   <div id="locationsList" class="list empty">Aucun lieu enregistré.</div>
-  <article class="card"><h3>Carte communautaire</h3><p><a target="_blank" rel="noopener noreferrer" href="https://robrunwiki.com/en/map/">Ouvrir la carte interactive ROB RUN Wiki ↗</a></p><p><a target="_blank" rel="noopener noreferrer" href="https://robrun.fun/en/">Ouvrir Looty Bay ↗</a></p></article>
+  <article class="card"><h3 data-i18n="communityMap">Carte communautaire</h3><p><a target="_blank" rel="noopener noreferrer" href="https://robrunwiki.com/en/map/">Ouvrir la carte interactive ROB RUN Wiki ↗</a></p><p><a target="_blank" rel="noopener noreferrer" href="https://robrun.fun/en/">Ouvrir Looty Bay ↗</a></p></article>
 </section>
 <section id="rates" class="view">
-  <h2>Probabilités de loot</h2><p class="muted">Aucun pourcentage n'est extrapolé automatiquement. Chaque taux doit avoir une source et un niveau de confiance.</p>
+  <h2 data-i18n="ratesTitle">Probabilités de loot</h2><p class="muted">Aucun pourcentage n'est extrapolé automatiquement. Chaque taux doit avoir une source et un niveau de confiance.</p>
   <div id="ratesList" class="list empty">Aucune probabilité vérifiée enregistrée.</div>
 </section>
 <section id="patches" class="view">
-  <h2>Historique des patchs Steam</h2><p class="muted">Les annonces officielles sont récupérées par le workflow GitHub Actions (après configuration).</p>
+  <h2 data-i18n="patchesTitle">Historique des patchs Steam</h2><p class="muted">Les annonces officielles sont récupérées par le workflow GitHub Actions (après configuration).</p>
   <div id="patchesList" class="list empty">Aucun patch importé.</div>
 </section>
 </main>
-<footer>ROB RUN DATABASE · Projet communautaire non affilié à Kefir.</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script><script src="config.js"></script><script src="app.js"></script>
+<footer><span data-i18n="footer">ROB RUN DATABASE · Projet communautaire non affilié à Kefir.</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script><script src="config.js"></script><script src="i18n.js"></script><script src="app.js"></script>
 </body></html>
