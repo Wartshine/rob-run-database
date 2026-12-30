@@ -1,4 +1,3 @@
-
 import os
 import requests
 from datetime import datetime, timezone
@@ -25,9 +24,9 @@ rows = []
 
 for item in news:
     rows.append({
-        "steam_gid": str(item["gid"]),
+        "id": str(item["gid"]),
         "title": item.get("title") or "Sans titre",
-        "content": item.get("contents", ""),
+        "contents": item.get("contents", ""),
         "published_at": datetime.fromtimestamp(
             item.get("date", 0),
             tz=timezone.utc
@@ -39,7 +38,7 @@ for item in news:
 if rows:
     supabase.table("patches").upsert(
         rows,
-        on_conflict="steam_gid"
+        on_conflict="id"
     ).execute()
 
 print(f"{len(rows)} annonces Steam synchronisées.")
