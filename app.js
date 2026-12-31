@@ -104,7 +104,8 @@ function renderPatches(){
 
 ["#itemSearch","#rarityFilter"].forEach(s=>$(s).addEventListener("input",renderItems));
 $("#locationSearch").addEventListener("input",renderLocations);
-document.addEventListener("rrdb:languagechange",render);\n$("#patchSearch")?.addEventListener("input",renderPatches);
+document.addEventListener("rrdb:languagechange",render);
+$("#patchSearch")?.addEventListener("input",renderPatches);
 
 async function init(){
   const c=window.ROB_RUN_CONFIG||{};
