@@ -68,19 +68,43 @@ function renderRates(){
     :'<div class="empty">'+esc(t("noRates"))+'</div>';
 }
 
+function steamMarkup(source){
+  let s=esc(source||"");
+  s=s.replace(/\[previewyoutube=&quot;([A-Za-z0-9_-]{6,})[^&]*&quot;\]\[\/previewyoutube\]/gi,
+    (_,id)=>'<p class="steam-video"><a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener noreferrer">▶ '+esc(t("watchVideo"))+'</a></p>');
+  s=s.replace(/\[url=&quot;(https?:\/\/[^&]+?)&quot;\]([\s\S]*?)\[\/url\]/gi,
+    (_,url,label)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>');
+  s=s.replace(/\[url=(https?:\/\/[^\]]+)\]([\s\S]*?)\[\/url\]/gi,
+    (_,url,label)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>');
+  s=s.replace(/\[b\]([\s\S]*?)\[\/b\]/gi,"<strong>$1</strong>");
+  s=s.replace(/\[i\]([\s\S]*?)\[\/i\]/gi,"<em>$1</em>");
+  s=s.replace(/\[u\]([\s\S]*?)\[\/u\]/gi,"<u>$1</u>");
+  s=s.replace(/\[h[1-6]\]([\s\S]*?)\[\/h[1-6]\]/gi,"<h3>$1</h3>");
+  s=s.replace(/\[p\]([\s\S]*?)\[\/p\]/gi,"<p>$1</p>");
+  s=s.replace(/\[br\s*\/?\]/gi,"<br>");
+  s=s.replace(/\[list\]([\s\S]*?)\[\/list\]/gi,(_,items)=>"<ul>"+items.replace(/\[\*\]([\s\S]*?)(?=\[\*\]|$)/g,"<li>$1</li>")+"</ul>");
+  s=s.replace(/\[\/?(?:quote|strike|img|url|p|list|\*)[^\]]*\]/gi,"");
+  return s.split(/\n{2,}/).map(part=>part.trim()).filter(Boolean).map(part=>/^<(?:p|h[1-6]|ul|ol|div|blockquote)/i.test(part)?part:"<p>"+part.replace(/\n/g,"<br>")+"</p>").join("");
+}
+function patchEntry(patch){
+  const title=tr(patch,"title")||t("untitledPatch");
+  const date=patch.published_at?new Date(patch.published_at).toLocaleString(locale()):"";
+  const content=steamMarkup(tr(patch,"content"));
+  const source=patch.source_url&&/^https?:\/\//i.test(patch.source_url)
+    ?'<a class="patch-source" href="'+esc(patch.source_url)+'" target="_blank" rel="noopener noreferrer">'+esc(t("steamSource"))+'</a>':"";
+  return '<article class="patch-entry"><div class="patch-heading"><strong>'+esc(title)+'</strong><span class="meta">'+esc(date)+'</span></div><div class="patch-content">'+content+'</div>'+source+'</article>';
+}
 function renderPatches(){
-  const h=data.patches.length
-    ?data.patches.map(x=>entry(tr(x,"title"),x.published_at?new Date(x.published_at).toLocaleString(locale()):"",tr(x,"content"))).join("")
-    :'<div class="empty">'+esc(t("noPatches"))+'</div>';
-  $("#patchesList").innerHTML=h;
-  $("#latestPatches").innerHTML=data.patches.slice(0,3)
-    .map(x=>entry(tr(x,"title"),x.published_at?new Date(x.published_at).toLocaleDateString(locale()):""))
-    .join("")||t("noPatches");
+  const q=($("#patchSearch")?.value||"").trim().toLocaleLowerCase(locale());
+  const patches=[...data.patches].sort((a,b)=>new Date(b.published_at||0)-new Date(a.published_at||0));
+  const results=patches.filter(x=>!q||[tr(x,"title"),tr(x,"content"),x.author].join(" ").toLocaleLowerCase(locale()).includes(q));
+  $("#patchesList").innerHTML=results.length?results.map(patchEntry).join(""):'<div class="empty">'+esc(t("noPatchResults"))+'</div>';
+  $("#latestPatches").innerHTML=patches.slice(0,3).map(x=>entry(tr(x,"title"),x.published_at?new Date(x.published_at).toLocaleDateString(locale()):"")).join("")||t("noPatches");
 }
 
 ["#itemSearch","#rarityFilter"].forEach(s=>$(s).addEventListener("input",renderItems));
 $("#locationSearch").addEventListener("input",renderLocations);
-document.addEventListener("rrdb:languagechange",render);
+document.addEventListener("rrdb:languagechange",render);\n$("#patchSearch")?.addEventListener("input",renderPatches);
 
 async function init(){
   const c=window.ROB_RUN_CONFIG||{};
