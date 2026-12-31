@@ -6,7 +6,7 @@ begin;
 
 create table if not exists public.community_observations (
   id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references auth.users(id) on delete set null,
+  user_id uuid references auth.users(id) on delete set null,
   client_event_id uuid not null,
   observation_type text not null check (
     observation_type in ('item_found','location_seen','container_looted','run_summary')
