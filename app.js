@@ -5,7 +5,7 @@ let data={items:[],locations:[],rates:[],patches:[]};
 const t=k=>window.RRDB_I18N?.t(k)||k;
 const locale=()=>window.RRDB_I18N?.getLocale()||"fr-FR";
 const tr=(x,k)=>x?.[k+"_"+(window.RRDB_I18N?.getLanguage()||"fr")]||x?.[k]||"";
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;',"'" :"&#39;"}[c]));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
   document.querySelectorAll(".tab,.view").forEach(x=>x.classList.remove("active"));
