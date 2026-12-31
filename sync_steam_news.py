@@ -20,25 +20,44 @@ supabase = create_client(
     os.environ["SUPABASE_SERVICE_ROLE_KEY"]
 )
 
-rows = []
+inserted = 0
+updated = 0
 
 for item in news:
-    rows.append({
-        "id": str(item["gid"]),
+    steam_gid = str(item["gid"])
+    row = {
+        "steam_gid": steam_gid,
         "title": item.get("title") or "Sans titre",
-        "contents": item.get("contents", ""),
+        "content": item.get("contents", ""),
         "published_at": datetime.fromtimestamp(
             item.get("date", 0),
             tz=timezone.utc
         ).isoformat(),
         "source_url": item.get("url", ""),
         "author": item.get("author", "")
-    })
+    }
 
-if rows:
-    supabase.table("patches").upsert(
-        rows,
-        on_conflict="id"
-    ).execute()
+    existing = (
+        supabase.table("patches")
+        .select("id")
+        .eq("steam_gid", steam_gid)
+        .limit(1)
+        .execute()
+    )
 
-print(f"{len(rows)} annonces Steam synchronisées.")
+    if existing.data:
+        (
+            supabase.table("patches")
+            .update(row)
+            .eq("id", existing.data[0]["id"])
+            .execute()
+        )
+        updated += 1
+    else:
+        supabase.table("patches").insert(row).execute()
+        inserted += 1
+
+print(
+    f"Synchronisation Steam terminée : "
+    f"{inserted} nouvelle(s) annonce(s), {updated} mise(s) à jour."
+)
